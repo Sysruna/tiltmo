@@ -15,5 +15,12 @@ jobs:
           fetch-depth: 0
       - name: Check Signed-off-by trailer
         run: |
+          # Dependabot bot PRs are exempt from the Signed-off-by trailer (DCO 1.1).
+          # On pull_request the checked-out HEAD is GitHub's merge commit, so rely on the actor too.
+          if [ "${{ github.actor }}" = "dependabot[bot]" ] \
+             || git log -1 --format='%an <%ae>' | grep -qiF 'dependabot[bot]'; then
+            echo "dependabot[bot] commit: DCO sign-off not required"
+            exit 0
+          fi
           MSG=$(git log -1 --format=%B)
           echo "$MSG" | grep -qE '^Signed-off-by: .+ <.+@.+>$' || { echo "Missing Signed-off-by trailer"; exit 1; }
