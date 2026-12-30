@@ -1,0 +1,115 @@
+# Sysruna/tiltmo — Full LLM Context Bundle
+
+
+# === FILE: llms.txt ===
+
+# Sysruna/tiltmo
+> Head-coupled Kooima (2008) off-axis 3D spatial viewport & transparent display runtime with volatile RAM eye-pose privacy and KR light-pollution/signage guardrails.
+
+## Packages & Schemas
+- `packages/core` — Kooima generalized perspective matrix & 5 runtime invariant guards
+- `packages/tracker` — RAM-only `EyePoseProvider`, 63 mm IPD calibration, `LiveStreamFrameGate`, iOS gyro fallback
+- `packages/render-three`, `packages/render-vrm` — Three.js r187 helpers & optional MIT VRM adapter
+- `packages/compliance` — KR `zone_1..zone_4` astronomical auto-dimmer, traffic-signal window-ad guardrail, PIPA Art. 23/25 & Dec 2026 active-indicator state machine
+- `schemas/` — 5 Draft 2020-12 domain schemas + byte-pinned `schemas/contracts/` v0.2.2
+
+
+# === FILE: AGENTS.md ===
+
+# AGENTS.md — Sysruna/tiltmo
+
+Technical guide for AI agents integrating or modifying `tiltmo` (`v0.1.0`, Apache-2.0, `layer: interfaces`).
+
+## Architecture & Packages
+- `packages/core` — Zero-dep Kooima (2008) generalized off-axis projection & 5 runtime invariant guards.
+- `packages/tracker` — Ephemeral RAM-only `EyePoseProvider`, 63 mm IPD pinhole calibration, `LiveStreamFrameGate`, iOS `DeviceOrientationEvent` fallback.
+- `packages/render-three` — Three.js r187 off-axis matrix helper, finite room box, Alignment Cube, OLED anti-burn-in drift, radial hotspot LUT.
+- `packages/render-vrm` — Optional MIT `@pixiv/three-vrm` adapter for `clearsip`/`syncdok` gaze & viseme cues.
+- `packages/compliance` — KR Light Pollution Prevention Act `zone_1..zone_4` astronomical auto-dimmer, Outdoor Advertisements Act window-signage guardrails, PIPA Art. 23/25 & Dec 2026 Smart-Glass active indicator state machine.
+
+## Hard Privacy & Regulatory Invariants
+- Never persist or transmit camera frames, 478 facial landmarks, 52 blendshapes, or biometric IDs (`eye-pose-ephemeral.schema.json` enforces `additionalProperties: false`).
+- `ActiveIndicatorStateMachine` fails closed: camera tracking cannot start unless indicator state is `ON_VERIFIED` and `audio_capture === false`.
+- Default parallax sensitivity multiplier is `0.55`, monocular pop-out clamped to `z <= 0`.
+
+
+# === FILE: README.md ===
+
+<p align="center"><img src="assets/banner.svg" alt="Sysruna tiltmo banner" width="100%"></p>
+
+# Sysruna / tiltmo
+
+**Head-Coupled Kooima (2008) Off-Axis 3D Spatial Viewport & Transparent Display Runtime** with **RAM-only eye-pose privacy** and **Korean Light-Pollution / Outdoor-Signage / PIPA Guardrails**.
+
+[한국어 README (README.ko.md)](README.ko.md) · [Agent Spec (`llms.txt`)](llms.txt) · [Contracts](docs/CONTRACTS.md) · [KR Compliance](docs/LEGAL_COMPLIANCE_KR.md) · [Showcase](https://www.sysruna.com/oss/tiltmo)
+
+## Key Capabilities
+- **`packages/core` (Zero-Dep Kooima Engine)**: Generalized orthonormal screen-basis (`vr, vu, vn`) off-axis frustum keeping `z = 0` window-plane points pixel-invariant across arbitrary eye movements, plus 5 runtime invariant guards (`metersToScene`, aspect-ratio lock, `plane_scale === [1,1,1]`, skybox ban, monocular `z <= 0` clamp, default `0.55` gain).
+- **`packages/tracker` (Ephemeral RAM-Only Privacy)**: `EyePoseProvider` / `ProjectionMatrixBuilder` interfaces (DisplayXR `'inline-3d'` ready), `63 mm` IPD pinhole calibration, non-blocking `LiveStreamFrameGate`, iOS `DeviceOrientationEvent` fallback, and strict `additionalProperties: false` biometric rejection.
+- **`packages/render-three` & `packages/render-vrm`**: Three.js r187 compatible helpers, OLED `18/7` anti-burn-in micro-drift, rear-projection radial hotspot LUT, and optional MIT `@pixiv/three-vrm` adapter.
+- **`packages/compliance` (Built-In Legal Guardrails)**: KR Light Pollution Act `zone_1..zone_4` astronomical sun-clock auto-dimmer (`400/50` to `1500/1000 cd/m²`), Outdoor Ads Act `<30m` traffic-signal flash/color guardrail, and Fail-Closed PIPA Art. 23/25 & Dec 2026 Smart-Glass `ActiveIndicatorStateMachine` + notice generator.
+
+## Quick Start
+```bash
+git clone https://github.com/Sysruna/tiltmo.git && cd tiltmo
+npm install && npm run typecheck && npm test
+python3 tools/verify_license_zones.py
+```
+
+## License
+Apache License 2.0 — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+<!-- sysruna-ecosystem-v022 -->
+## Sysruna Agent-Native Control Plane (31 Modular Repositories)
+
+Every module in the **[Sysruna](https://github.com/Sysruna)** ecosystem is **100% standalone**, vendor-neutral, licensed under **Apache-2.0**, and shares **byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts**, **RFC 9457 Problem Details**, and **stateless MCP `2026-07-28`**. Compose any subset independently or orchestrate **29 registered downstream services** behind [`Sysruna/ereon`](https://github.com/Sysruna/ereon) (`factscan` incubates Stage-1 inside `siftdex`).
+
+- **Identity & Secrets**: [`ufq-id`](https://github.com/Sysruna/ufq-id) · [`safedok`](https://github.com/Sysruna/safedok) · [`sigpass`](https://github.com/Sysruna/sigpass)
+- **Governance, Evaluation, Grants & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim) · [`gorigate`](https://github.com/Sysruna/gorigate) · [`spanproof`](https://github.com/Sysruna/spanproof) · [`seednow`](https://github.com/Sysruna/seednow) · [`factscan`](https://github.com/Sysruna/factscan)
+- **Memory, Kinship & Routing**: [`memseal`](https://github.com/Sysruna/memseal) · [`wayve`](https://github.com/Sysruna/wayve) · [`fromfive`](https://github.com/Sysruna/fromfive) · [`folkdex`](https://github.com/Sysruna/folkdex)
+- **Execution, Browser, Voice, KVM, Spatial & Alerts**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup) · [`brefin`](https://github.com/Sysruna/brefin) · [`cellvane`](https://github.com/Sysruna/cellvane) · [`siftdex`](https://github.com/Sysruna/siftdex) · [`keyhelm`](https://github.com/Sysruna/keyhelm) · [`tiltmo`](https://github.com/Sysruna/tiltmo)
+- **Orchestration, Stage, Intents, Intake & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker) · [`mimeroom`](https://github.com/Sysruna/mimeroom) · [`podtap`](https://github.com/Sysruna/podtap) · [`askbay`](https://github.com/Sysruna/askbay)
+
+Indexes: [Portal (`www.sysruna.com/oss`)](https://www.sysruna.com/oss) · [Org Profile](https://github.com/Sysruna) · [OSS Benchmarks](https://github.com/Sysruna/.github/blob/main/docs/OSS_BENCHMARKS.md) · [`llms.txt`](https://www.sysruna.com/llms.txt) · [`llms-full.txt`](https://www.sysruna.com/llms-full.txt)
+<!-- /sysruna-ecosystem-v022 -->
+
+
+# === FILE: manifest/sysruna-service.json ===
+
+{
+  "name": "tiltmo",
+  "service_urn": "urn:x-sysruna:service:tiltmo:v1",
+  "version": "0.1.0",
+  "contracts_version": "0.2.2",
+  "status": "public",
+  "layer": "interfaces",
+  "repository": "https://github.com/Sysruna/tiltmo",
+  "license": "Apache-2.0",
+  "summary": "Head-coupled Kooima off-axis 3D spatial viewport & transparent display runtime with volatile RAM eye-pose privacy and KR light-pollution/signage guardrails.",
+  "interfaces": ["web", "schema"],
+  "llmsPath": "/llms.txt",
+  "authModes": ["none"],
+  "homepage": "https://www.sysruna.com/oss/tiltmo"
+}
+
+
+# === FILE: docs/API_INTEGRATION_GUIDE.md ===
+
+# Ecosystem Integration Guide (`Zero Lock-In`)
+`tiltmo` operates 100% standalone. Optional integrations bind via contracts only:
+- `ereon` — Mount `tiltmo` as an optional spatial viewport node in dual-mode shells.
+- `clearsip` — Feed real-time speech RMS energy to `mapClearsipEnergyToViseme()` for optional VRM lip-sync.
+- `knokup` — Require 1-Tap HITL approval before enabling camera tracking or overriding late-night dimming.
+- `memseal` — Strictly isolated: ephemeral `[x, y, z]` eye coordinates never enter long-term memory.
+
+
+# === FILE: docs/CONTRACTS.md ===
+
+# Shared & Domain Contracts (`Sysruna/tiltmo`)
+- Shared Sysruna contracts pinned byte-identical at `v0.2.2` (`schemas/contracts/`).
+- Domain Draft 2020-12 schemas (`schemas/`):
+  - `viewport-plane.schema.json`
+  - `eye-pose-ephemeral.schema.json` (`additionalProperties: false` — blocks frames/landmarks/blendshapes/IDs)
+  - `display-hardware-profile.schema.json`
+  - `luminance-policy.schema.json`
+  - `privacy-attestation.schema.json`

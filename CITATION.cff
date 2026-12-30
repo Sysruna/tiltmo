@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Sysruna/tiltmo"
+message: "If you use this software or specification, please cite it using the metadata from this file."
+type: software
+authors:
+  - name: "Sysruna Maintainers"
+repository-code: "https://github.com/Sysruna/tiltmo"
+url: "https://www.sysruna.com/oss/tiltmo"
+license: Apache-2.0
+version: "0.1.0"
