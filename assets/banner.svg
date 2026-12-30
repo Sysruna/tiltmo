@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Sysruna tiltmo banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d18"/>
+      <stop offset="100%" stop-color="#0f2336"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#bg)"/>
+  <rect x="64" y="64" width="8" height="192" rx="4" fill="url(#acc)"/>
+  <text x="96" y="138" fill="#f8fafc" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="56" font-weight="800">Sysruna / tiltmo</text>
+  <text x="96" y="192" fill="#94a3b8" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="25">Head-Coupled Kooima Off-Axis 3D Spatial Viewport &amp; Legal Guardrail Runtime</text>
+  <text x="96" y="236" fill="#22d3ee" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="18">Apache-2.0 · Three.js r187 · RAM-Only Eye Pose · KR Light Pollution &amp; PIPA · v0.2.2</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "profile_id": "muxwave-series-m",
+  "panel_type": "transparent_led",
+  "width_mm": 1000,
+  "height_mm": 1000,
+  "bezel_mm": {
+    "top": 0,
+    "right": 0,
+    "bottom": 0,
+    "left": 0
+  },
+  "luminance_cd_m2": {
+    "peak_apl25": 5000,
+    "sustained_apl100": 1000
+  },
+  "transmittance_pct": 80,
+  "haze_pct_astm_d1003": null,
+  "gain": null,
+  "requires_burn_in_drift": false,
+  "requires_hotspot_lut": false,
+  "measurement_conditions": "Conservative PDF floor 80% transmittance noted vs 85-97% marketing variance; site measurement required"
+}

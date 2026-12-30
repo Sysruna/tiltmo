@@ -1,0 +1,9 @@
+# Sysruna/tiltmo
+> Head-coupled Kooima (2008) off-axis 3D spatial viewport & transparent display runtime with volatile RAM eye-pose privacy and KR light-pollution/signage guardrails.
+
+## Packages & Schemas
+- `packages/core` — Kooima generalized perspective matrix & 5 runtime invariant guards
+- `packages/tracker` — RAM-only `EyePoseProvider`, 63 mm IPD calibration, `LiveStreamFrameGate`, iOS gyro fallback
+- `packages/render-three`, `packages/render-vrm` — Three.js r187 helpers & optional MIT VRM adapter
+- `packages/compliance` — KR `zone_1..zone_4` astronomical auto-dimmer, traffic-signal window-ad guardrail, PIPA Art. 23/25 & Dec 2026 active-indicator state machine
+- `schemas/` — 5 Draft 2020-12 domain schemas + byte-pinned `schemas/contracts/` v0.2.2

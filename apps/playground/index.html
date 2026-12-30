@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sysruna/tiltmo — Spatial Viewport Playground</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #070d18; color: #f1f5f9; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .sub { color: #94a3b8; margin: 0 0 18px; }
+    .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+    canvas { width: 100%; height: 380px; background: #020617; border: 1px solid #1e293b; border-radius: 14px; display: block; }
+    .panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    label { font-size: 13px; color: #cbd5e1; display: flex; justify-content: space-between; }
+    input[type="range"], select { width: 100%; }
+    button { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; cursor: pointer; font-weight: 600; }
+    .pill { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(52,211,153,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); display: inline-block; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Sysruna / tiltmo <span class="pill">RAM-Only · Apache-2.0</span></h1>
+    <p class="sub">Interactive Fixed-Window Kooima off-axis projection &amp; KR light-pollution dimming demo (move mouse or tilt).</p>
+    <div class="grid">
+      <canvas id="stage" width="600" height="380"></canvas>
+      <div class="panel">
+        <label>Parallax Gain <span id="gainVal">0.55</span></label>
+        <input id="gain" type="range" min="0" max="1" step="0.05" value="0.55" />
+        <label>Light-Pollution Zone</label>
+        <select id="zone">
+          <option value="zone_1">Zone 1 (400 / 50 cd/m²)</option>
+          <option value="zone_2">Zone 2 (800 / 400 cd/m²)</option>
+          <option value="zone_3">Zone 3 (1000 / 800 cd/m²)</option>
+          <option value="zone_4">Zone 4 (1500 / 1000 cd/m²)</option>
+        </select>
+        <div id="dimOut" style="font-size:13px;color:#93c5fd"></div>
+        <button id="recenter" type="button">Recenter Eye Pose</button>
+        <div style="font-size:12px;color:#94a3b8;border-top:1px solid #1e293b;padding-top:10px">
+          Active Indicator: <strong style="color:#6ee7b7">ON_VERIFIED (Simulated)</strong> · Storage: <code>none</code> · Audio: <code>false</code>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const c = document.getElementById('stage'), ctx = c.getContext('2d');
+    const gainEl = document.getElementById('gain'), gainVal = document.getElementById('gainVal');
+    const zoneEl = document.getElementById('zone'), dimOut = document.getElementById('dimOut');
+    let ex = 0, ey = 0;
+    const CAPS = { zone_1: [400,50], zone_2: [800,400], zone_3: [1000,800], zone_4: [1500,1000] };
+    function updateDim() {
+      const [ev, ln] = CAPS[zoneEl.value];
+      dimOut.textContent = `5,000 cd/m² LED → evening dim ${(ev/5000*100).toFixed(1)}% (${ev}), late-night dim ${(ln/5000*100).toFixed(1)}% (${ln})`;
+    }
+    function draw() {
+      const g = Number(gainEl.value); gainVal.textContent = g.toFixed(2);
+      ctx.clearRect(0,0,c.width,c.height);
+      const W=c.width, H=c.height, ox=W/2, oy=H/2, px=ex*g, py=ey*g;
+      const proj = (x,y,z) => { const s = 600 / (600 - z); return [ox + (x - px)*s + px, oy + (y - py)*s + py]; };
+      ctx.strokeStyle = '#334155'; ctx.lineWidth = 1;
+      for (let i=0;i<=8;i++){
+        const z = -i*65;
+        const a=proj(-220,-130,z), b=proj(220,-130,z), d=proj(220,130,z), e=proj(-220,130,z);
+        ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...d); ctx.lineTo(...e); ctx.closePath(); ctx.stroke();
+      }
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.5;
+      const f = [[-70,-70,-120],[70,-70,-120],[70,70,-120],[-70,70,-120]].map(p=>proj(...p));
+      const k = [[-70,-70,-280],[70,-70,-280],[70,70,-280],[-70,70,-280]].map(p=>proj(...p));
+      ctx.beginPath(); f.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); k.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p)); ctx.closePath(); ctx.stroke();
+      for (let i=0;i<4;i++){ ctx.beginPath(); ctx.moveTo(...f[i]); ctx.lineTo(...k[i]); ctx.stroke(); }
+    }
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      ex = ((e.clientX - r.left)/r.width - 0.5)*260;
+      ey = ((e.clientY - r.top)/r.height - 0.5)*180;
+      draw();
+    });
+    document.getElementById('recenter').onclick = () => { ex=0; ey=0; draw(); };
+    gainEl.oninput = draw; zoneEl.onchange = updateDim;
+    updateDim(); draw();
+  </script>
+</body>
+</html>

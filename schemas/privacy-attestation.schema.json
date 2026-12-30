@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sysruna.com/tiltmo/0.1.0/privacy-attestation.schema.json",
+  "title": "Tiltmo Runtime Privacy Attestation",
+  "type": "object",
+  "required": ["storage", "egress", "audio_capture", "indicator_required", "indicator_state"],
+  "properties": {
+    "storage": { "type": "string", "const": "none" },
+    "egress": { "type": "string", "const": "none" },
+    "audio_capture": { "type": "boolean", "const": false },
+    "indicator_required": { "type": "boolean", "const": true },
+    "indicator_state": { "type": "string", "enum": ["OFF", "REQUESTING", "ON_VERIFIED", "FAULT_LOCKED"] }
+  },
+  "additionalProperties": false
+}

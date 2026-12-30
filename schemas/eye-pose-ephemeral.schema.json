@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sysruna.com/tiltmo/0.1.0/eye-pose-ephemeral.schema.json",
+  "title": "Tiltmo Ephemeral Eye Pose (RAM-Only, Zero Biometric Storage)",
+  "type": "object",
+  "required": ["x_mm", "y_mm", "z_mm", "confidence", "timestamp_ms", "mode"],
+  "properties": {
+    "x_mm": { "type": "number" },
+    "y_mm": { "type": "number" },
+    "z_mm": { "type": "number", "exclusiveMinimum": 0 },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "timestamp_ms": { "type": "number", "minimum": 0 },
+    "mode": { "type": "string", "enum": ["face_landmarker", "gyro_fallback", "mouse_sim", "static_center"] }
+  },
+  "additionalProperties": false
+}

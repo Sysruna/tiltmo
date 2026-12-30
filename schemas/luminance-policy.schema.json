@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sysruna.com/tiltmo/0.1.0/luminance-policy.schema.json",
+  "title": "Tiltmo KR Light-Pollution Luminance Policy",
+  "type": "object",
+  "required": ["zone", "evening_max_cd_m2", "late_night_max_cd_m2", "residential_vertical_max_lx", "decorative_ordinance_check_required"],
+  "properties": {
+    "zone": { "type": "string", "enum": ["zone_1", "zone_2", "zone_3", "zone_4"] },
+    "evening_max_cd_m2": { "type": "number", "exclusiveMinimum": 0 },
+    "late_night_max_cd_m2": { "type": "number", "exclusiveMinimum": 0 },
+    "residential_vertical_max_lx": { "type": "number", "exclusiveMinimum": 0 },
+    "decorative_ordinance_check_required": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

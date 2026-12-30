@@ -1,0 +1,15 @@
+{
+  "name": "tiltmo",
+  "service_urn": "urn:x-sysruna:service:tiltmo:v1",
+  "version": "0.1.0",
+  "contracts_version": "0.2.2",
+  "status": "public",
+  "layer": "interfaces",
+  "repository": "https://github.com/Sysruna/tiltmo",
+  "license": "Apache-2.0",
+  "summary": "Head-coupled Kooima off-axis 3D spatial viewport & transparent display runtime with volatile RAM eye-pose privacy and KR light-pollution/signage guardrails.",
+  "interfaces": ["web", "schema"],
+  "llmsPath": "/llms.txt",
+  "authModes": ["none"],
+  "homepage": "https://www.sysruna.com/oss/tiltmo"
+}

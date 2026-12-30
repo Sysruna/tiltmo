@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.sysruna.com/tiltmo/0.1.0/display-hardware-profile.schema.json",
+  "title": "Tiltmo Display Hardware Profile",
+  "type": "object",
+  "required": ["profile_id", "panel_type", "width_mm", "height_mm", "bezel_mm", "luminance_cd_m2", "measurement_conditions"],
+  "properties": {
+    "profile_id": { "type": "string", "minLength": 1 },
+    "panel_type": { "type": "string", "enum": ["standard_monitor", "transparent_oled", "transparent_led", "rear_projection_film", "front_projection_film"] },
+    "width_mm": { "type": "number", "exclusiveMinimum": 0 },
+    "height_mm": { "type": "number", "exclusiveMinimum": 0 },
+    "bezel_mm": {
+      "type": "object",
+      "required": ["top", "right", "bottom", "left"],
+      "properties": {
+        "top": { "type": "number", "minimum": 0 },
+        "right": { "type": "number", "minimum": 0 },
+        "bottom": { "type": "number", "minimum": 0 },
+        "left": { "type": "number", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "luminance_cd_m2": {
+      "type": "object",
+      "required": ["peak_apl25", "sustained_apl100"],
+      "properties": {
+        "peak_apl25": { "type": "number", "exclusiveMinimum": 0 },
+        "sustained_apl100": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "transmittance_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "haze_pct_astm_d1003": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+    "gain": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+    "requires_burn_in_drift": { "type": "boolean" },
+    "requires_hotspot_lut": { "type": "boolean" },
+    "measurement_conditions": { "type": "string", "minLength": 4 }
+  },
+  "additionalProperties": false
+}

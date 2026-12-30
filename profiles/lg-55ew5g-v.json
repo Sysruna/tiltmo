@@ -1,0 +1,22 @@
+{
+  "profile_id": "lg-55ew5g-v",
+  "panel_type": "transparent_oled",
+  "width_mm": 1209.6,
+  "height_mm": 680.4,
+  "bezel_mm": {
+    "top": 7.9,
+    "right": 7.9,
+    "bottom": 121.7,
+    "left": 7.9
+  },
+  "luminance_cd_m2": {
+    "peak_apl25": 400,
+    "sustained_apl100": 150
+  },
+  "transmittance_pct": 38,
+  "haze_pct_astm_d1003": 3.0,
+  "gain": null,
+  "requires_burn_in_drift": true,
+  "requires_hotspot_lut": false,
+  "measurement_conditions": "LGD internal Hazemeter (2018), glass-excluded OLED spec; moving content 18/7"
+}

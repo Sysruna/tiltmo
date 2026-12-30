@@ -1,0 +1,22 @@
+{
+  "profile_id": "standard-monitor",
+  "panel_type": "standard_monitor",
+  "width_mm": 597,
+  "height_mm": 336,
+  "bezel_mm": {
+    "top": 6,
+    "right": 6,
+    "bottom": 12,
+    "left": 6
+  },
+  "luminance_cd_m2": {
+    "peak_apl25": 350,
+    "sustained_apl100": 300
+  },
+  "transmittance_pct": null,
+  "haze_pct_astm_d1003": null,
+  "gain": null,
+  "requires_burn_in_drift": false,
+  "requires_hotspot_lut": false,
+  "measurement_conditions": "27-inch desktop reference sRGB panel"
+}

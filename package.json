@@ -1,0 +1,24 @@
+{
+  "name": "@sysruna/tiltmo",
+  "version": "0.1.0",
+  "description": "Head-coupled Kooima off-axis 3D spatial viewport & transparent display runtime with volatile RAM eye-pose privacy and KR light-pollution/signage guardrails",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sysruna/tiltmo.git"
+  },
+  "homepage": "https://www.sysruna.com/oss/tiltmo",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}

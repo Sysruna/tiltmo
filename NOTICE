@@ -1,0 +1,8 @@
+Sysruna tiltmo
+Copyright 2026 Sysruna Maintainers
+Licensed under the Apache License, Version 2.0.
+
+FTO & Scope Notice:
+- Core rendering implements public prior-art Kooima (2008) real-time generalized off-axis perspective projection on a single/modular viewport plane.
+- v0.1 deliberately excludes offline generative-video baking pipelines for multiple irregular screens (noted re: KR patent application 10-2026-0243331 public press disclosure).
+- Copyleft/non-commercial components (GPL/AGPL/CC-BY-NC-SA) are strictly excluded from repository dependencies and bundles.
